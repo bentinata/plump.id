@@ -58,6 +58,8 @@ button{font:inherit}
 .collection-page>.eyebrow{margin:57px 0 8px;color:var(--purple)}
 .collection-page>h1{font-size:clamp(42px,6vw,68px);margin:0}
 .collection-intro{font-size:13px;color:var(--muted);margin:12px 0 35px}
+.shop-note{font-size:12px;color:var(--purple);margin:-20px 0 35px}
+.shop-note a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
 .product-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--lilac)}
 .product-caption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:13px}

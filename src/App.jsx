@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import logo from "../logo website.png";
 
 const categories = [
-  { slug: "hijab-series", name: "Hijab Series", title: "Hijab-Friendly Kurti Collection", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "photo-1583391733956-6c78276477e3" },
-  { slug: "backless-series", name: "Backless Series", title: "Backless Series", description: "For the girl who loves a little unexpected detail. Feminine, flattering, and effortlessly bold.", image: "photo-1539109136881-3be0616acf4b" },
-  { slug: "short-kurti", name: "Short Kurti", title: "Short Kurti", description: "A playful take on everyday dressing. Easy, feminine, and made for effortless styling.", image: "photo-1610030469983-98e550d6193c" },
-  { slug: "long-kurti", name: "Long Kurti", title: "Long Kurti", description: "A little more flow, a little more elegance. Timeless silhouettes with an effortlessly feminine feel.", image: "photo-1583391733981-849840e4f3f1" },
-  { slug: "sleeveless", name: "Sleeveless", title: "Sleeveless", description: "Simple, chic, and easy to style. A fresh take on everyday femininity.", image: "photo-1534528741775-53994a69daeb" },
-  { slug: "short-sleeve-spaghetti", name: "Short Sleeve & Spaghetti", title: "Short Sleeve & Spaghetti", description: "For warmer days and effortless looks. Lightweight, feminine, and made for easy layering.", image: "photo-1529139574466-a303027c1d8b" },
+  { slug: "hijab-series", name: "Hijab Series", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "photo-1583391733956-6c78276477e3" },
+  { slug: "backless-series", name: "Backless Series", description: "For the girl who loves a little unexpected detail. Feminine, flattering, and effortlessly bold.", image: "photo-1539109136881-3be0616acf4b" },
+  { slug: "short-kurti", name: "Short Kurti", description: "A playful take on everyday dressing. Easy, feminine, and made for effortless styling.", image: "photo-1610030469983-98e550d6193c" },
+  { slug: "long-kurti", name: "Long Kurti", description: "A little more flow, a little more elegance. Timeless silhouettes with an effortlessly feminine feel.", image: "photo-1583391733981-849840e4f3f1" },
+  { slug: "sleeveless", name: "Sleeveless", description: "Simple, chic, and easy to style. A fresh take on everyday femininity.", image: "photo-1534528741775-53994a69daeb" },
+  { slug: "short-sleeve-spaghetti", name: "Short Sleeve & Spaghetti", description: "For warmer days and effortless looks. Lightweight, feminine, and made for easy layering.", image: "photo-1529139574466-a303027c1d8b" },
 ];
 const slides = [
   { image: "photo-1483985988355-763728e1935b", eyebrow: "Made to feel like you", title: "A little more you.", note: "Everyday pieces, made for your kind of comfort." },
@@ -34,9 +34,10 @@ function ProductGrid({ category }) {
     </header>
     <main className="collection-page">
       <a className="back-link" href="/">← <span>Back to Homepage</span></a>
-      <p className="eyebrow">{category.title}</p>
+      <p className="eyebrow">Showcase only.</p>
       <h1>{category.name}</h1>
       <p className="collection-intro">{category.description}</p>
+      <p className="shop-note">Shop via <a href="https://shopee.com" target="_blank" rel="noreferrer">Shopee</a> or <a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>.</p>
       <div className="product-grid">{[1, 2, 3, 4, 5, 6].map((number) => {
         const image = categories[(number + categories.indexOf(category)) % categories.length].image;
         return <article className="product-card" key={number}>

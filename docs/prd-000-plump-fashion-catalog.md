@@ -24,8 +24,9 @@ The website is for browsing only; customers purchase through Shopee.
 - Open each category in a new tab, with a simple grid of product images,
   titles, and product codes. Do not show prices, carts, or purchase controls.
 - Keep Shopee and TikTok links visible in the top navigation on category pages.
-- Each category page has a descriptive collection heading and its own intro
-  copy. Include a "Back to Homepage" link.
+- Each category page has its category heading and intro copy, followed by
+  "Showcase only. Shop via Shopee or WhatsApp." with linked shopping options.
+  Include a "Back to Homepage" link.
 - At the bottom, provide only a WhatsApp contact link and an email link to
   hi@plump.id. Shopee and TikTok links appear in the top navigation, not in
   the bottom contact area.
