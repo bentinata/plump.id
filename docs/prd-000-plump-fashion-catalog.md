@@ -15,6 +15,8 @@ The website is for browsing only; customers purchase through Shopee.
   high-contrast light text on the purple section.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic
   styles for hierarchy. Use the supplied SVG logo and favicon.
+- Keep the favicon purple in light mode and switch it to yellow in dark mode,
+  following the browser's color-scheme preference.
 - Keep navigation at the top right.
 - Provide Contact, Shopee, TikTok, and Our Collections links. Our Collections
   scrolls to the category section; Contact scrolls to the bottom contact area.
