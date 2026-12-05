@@ -30,7 +30,7 @@ through the local environment rather than saving it in Pulumi stack config.
 | --- | --- |
 | Pages | Host the Vite site; connect the GitHub repository and build `dist/` on production-branch pushes. |
 | R2 | Store public product photos and other binary assets outside Git. |
-| Custom domain and DNS | Serve the site on `plump.id` and assets from a dedicated subdomain such as `assets.plump.id`; import the existing Cloudflare DNS zone into Pulumi and manage its DNS resources. Do not change domain registration or registrar. |
+| Custom domain and DNS | Serve the site on `plump.id` and assets from a dedicated subdomain such as `assets.plump.id`; import the existing Cloudflare DNS zone into Pulumi. Manage editable DNS records explicitly after inspection; leave Cloudflare-managed records out of Pulumi. Do not change domain registration or registrar. |
 | Cache Rules | Cache R2 assets through the custom domain. Use a short cache lifetime or purge the logo URL when replacing an asset at the same URL. |
 | Email Routing | Not selected. Decide separately whether the site needs forwarding or a full mailbox provider. |
 
@@ -39,8 +39,10 @@ assets in R2. Uploading and downloading the actual image files is separate
 from managing the bucket configuration and needs a separate tool or script.
 
 Pulumi will manage the Pages project and Git source/build configuration, the
-imported Cloudflare DNS zone and DNS records, R2 bucket and custom domain, and
-Cache Rules. Domain registration remains outside Pulumi.
+imported Cloudflare DNS zone and explicitly managed editable DNS records, R2
+bucket and custom domain, and Cache Rules. Cloudflare-managed DNS records,
+including Email Routing records, remain managed by Cloudflare. Domain
+registration remains outside Pulumi.
 Cloudflare's GitHub authorization may require a one-time manual step.
 Email Routing is excluded until that service is selected.
 

@@ -11,8 +11,10 @@ Manage the website's Cloudflare setup from the TypeScript Pulumi project in
   production branch, and Vite build output.
 - Configure the site's Pages custom domain and R2 asset custom domain; review
   DNS behavior in the preview before applying.
-- Import the existing Cloudflare DNS zone into Pulumi and manage its DNS
-  resources without changing the registrar or domain registration.
+- Import the existing Cloudflare DNS zone into Pulumi without changing the
+  registrar or domain registration.
+- Import editable DNS records only after inspection; leave Cloudflare-managed
+  records (including Email Routing records) out of Pulumi.
 - Create the R2 bucket and connect its asset subdomain.
 - Add a Cache Rule for public R2 assets after inspecting existing zone rules
   and confirming a safe, non-destructive ruleset change.
@@ -25,7 +27,8 @@ Manage the website's Cloudflare setup from the TypeScript Pulumi project in
    passphrase-encrypted stack secrets.
 2. Check the Cloudflare account for the existing zone, Pages project, bucket,
    DNS records, and rules before managing them; import existing resources rather
-   than replacing them. Do not alter domain registration or registrar.
+   than replacing them. Leave service-managed records out of Pulumi and do not
+   alter domain registration or registrar.
 3. Define the agreed Cloudflare resources in Pulumi code.
 4. Review the Pulumi preview and resolve any unexpected changes before
    applying them.

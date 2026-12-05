@@ -2,8 +2,9 @@
 
 This Pulumi TypeScript project manages the Cloudflare Pages project, its GitHub
 connection and custom domain, the imported Cloudflare DNS zone, and the R2
-bucket and custom asset domain. Domain registration and registrar settings are
-not managed here.
+bucket and custom asset domain. Editable DNS records can be added after
+inspection; Cloudflare-managed records such as Email Routing records remain
+out of Pulumi. Domain registration and registrar settings are not managed here.
 
 ## Prerequisites
 
@@ -23,6 +24,7 @@ needed to decrypt stack secrets later.
 ```sh
 pulumi stack init dev --secrets-provider passphrase
 pulumi config set cloudflare:accountId <account-id>
+pulumi config set zoneId <existing-zone-id>
 ```
 
 The Cloudflare provider reads `CLOUDFLARE_API_TOKEN` from the environment, so
@@ -48,8 +50,9 @@ unset CLOUDFLARE_API_TOKEN
 ```
 
 Review the preview before running `pulumi up`. Import the existing Cloudflare
-zone, Pages project, R2 bucket, DNS records, and other resources before
-applying; do not attempt to recreate them or modify domain registration.
+zone, Pages project, R2 bucket, and other resources before applying; do not
+attempt to recreate them or modify domain registration. Import DNS records only
+after checking that they are editable and not managed by a Cloudflare service.
 
 The local stack uses passphrase encryption. Pulumi will prompt for the stack
 passphrase when needed; set `PULUMI_CONFIG_PASSPHRASE` in your shell environment

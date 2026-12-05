@@ -8,6 +8,7 @@ const accountId = cloudflareConfig.require("accountId");
 const cloudflareProvider = new cloudflare.Provider("cloudflare", {});
 
 const domain = config.get("domain") ?? "plump.id";
+const zoneId = config.require("zoneId");
 const assetsDomain = config.get("assetsDomain") ?? `assets.${domain}`;
 const projectName = config.get("pagesProjectName") ?? "plump-id";
 const productionBranch = config.get("productionBranch") ?? "main";
@@ -15,9 +16,19 @@ const githubOwner = config.get("githubOwner") ?? "bentinata";
 const githubRepository = config.get("githubRepository") ?? "plump.id";
 const bucketName = config.get("assetBucketName") ?? "plump-id-assets";
 
-const zone = cloudflare.getZoneOutput(
-  { filter: { name: domain } },
-  { provider: cloudflareProvider },
+const zone = new cloudflare.Zone(
+  "zone",
+  {
+    account: { id: accountId },
+    name: domain,
+    paused: false,
+    type: "full",
+  },
+  {
+    provider: cloudflareProvider,
+    import: zoneId,
+    protect: true,
+  },
 );
 
 const pagesProject = new cloudflare.PagesProject(
