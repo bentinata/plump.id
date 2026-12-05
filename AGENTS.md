@@ -18,7 +18,7 @@ Push after scopes are done. Do not push without asking. Do not delete untracked 
 
 ## Docs
 
-Before doing anything, iterate with documents first. Break down big tasks into smaller one. Ask user about product details and gap: color, placement, behavior, etc. Assume user is non-technical and just choose best technical choices. Then write documention to docs/. There are 3 main kind of docs:
+Before doing anything, iterate with documents first. Break down big tasks into smaller one. Ask user about product details and gap: color, placement, behavior, etc. Assume user is non-technical and just choose best technical choices. Then write documention to docs/ and commit. There are 3 main kind of docs:
 
 - product requirement document (PRD). put it in docs/prd-xxx-short-desc.md
 - architecture decision record (ADR). put it in docs/adr-xxx-short-desc.md
