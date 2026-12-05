@@ -30,7 +30,7 @@ through the local environment rather than saving it in Pulumi stack config.
 | --- | --- |
 | Pages | Host the Vite site; connect the GitHub repository and build `dist/` on production-branch pushes. |
 | R2 | Store public product photos and other binary assets outside Git. |
-| Custom domain and DNS | Serve the site on `plump.id` and assets from a dedicated subdomain such as `assets.plump.id`; import the existing Cloudflare DNS zone into Pulumi. Manage editable DNS records explicitly after inspection; leave Cloudflare-managed records out of Pulumi. Do not change domain registration or registrar. |
+| Custom domain and DNS | Serve the site only on the apex `plump.id`, with assets from a dedicated subdomain such as `assets.plump.id`; do not configure a `www` alias. Import the existing Cloudflare DNS zone into Pulumi. Manage editable DNS records explicitly after inspection; leave Cloudflare-managed records out of Pulumi. Do not change domain registration or registrar. |
 | Cache Rules | Cache R2 assets through the custom domain. Use a short cache lifetime or purge the logo URL when replacing an asset at the same URL. |
 | Email Routing | Not selected. Decide separately whether the site needs forwarding or a full mailbox provider. |
 
@@ -50,6 +50,8 @@ Email Routing is excluded until that service is selected.
 
 - A normal push to the production branch deploys the site through Cloudflare
   Pages.
+- The website's custom domain is the apex `plump.id`; the existing `www`
+  alias is removed and is not managed by Pulumi.
 - A `[CI Skip]` commit-message prefix skips that commit's Pages deployment.
 - Skipped changes remain in Git and will be included in a later deployment
   triggered by a normal push.

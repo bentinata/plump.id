@@ -1,9 +1,10 @@
 # Cloudflare infrastructure
 
 This Pulumi TypeScript project manages the Cloudflare Pages project, its GitHub
-connection and custom domain, the imported Cloudflare DNS zone and `www` CNAME,
-and the R2 bucket and custom asset domain. Cloudflare-managed records such as
-Email Routing records remain out of Pulumi. Domain registration and registrar
+connection and custom domain, the imported Cloudflare DNS zone, and the R2
+bucket and custom asset domain. The site is served only from
+`plump.id`; the `www` alias is removed. Cloudflare-managed records such as Email
+Routing records remain out of Pulumi. Domain registration and registrar
 settings are not managed here.
 
 ## Prerequisites
