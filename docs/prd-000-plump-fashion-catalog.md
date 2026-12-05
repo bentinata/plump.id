@@ -10,9 +10,9 @@ The website is for browsing only; customers purchase through Shopee.
 
 ## Experience
 
-- Use `#FFCE07` for the header background and `#662D91` for the collections
-  section and brand accent. Use warm off-white backgrounds elsewhere, with
-  high-contrast light text on the purple section.
+- Use `#FFCE07` for the header and footer backgrounds, and `#662D91` for the
+  collections background and brand accent. Use warm off-white backgrounds
+  elsewhere, with light text on the purple section and purple footer text.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic
   styles for hierarchy. Use the supplied SVG logo and favicon.
 - Keep the favicon purple in light mode and switch it to yellow in dark mode,

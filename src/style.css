@@ -54,9 +54,9 @@ button{font:inherit}
 .contact-links{display:flex;justify-content:center;gap:34px;margin-top:30px}
 .contact-links a{font-size:11px;letter-spacing:.5px;border-bottom:1px solid #aaa196;padding:10px 0}
 .contact-links span{margin-left:13px}
-.site-footer{min-height:92px;padding:20px 7.2%;display:flex;align-items:center;justify-content:space-between}
+.site-footer{min-height:92px;padding:20px 7.2%;display:flex;align-items:center;justify-content:space-between;background:var(--yellow);color:var(--purple)}
 .site-footer .brand-logo{width:112px}
-.site-footer p,.site-footer>span{font-size:9px;color:var(--muted);letter-spacing:1px}
+.site-footer p,.site-footer>span{font-size:9px;color:var(--purple);letter-spacing:1px}
 .collection-page{max-width:1280px;margin:auto;padding:42px 7% 30px}
 .back-link{display:inline-flex;gap:9px;align-items:center;font-size:13px}
 .collection-page>.eyebrow{margin:57px 0 8px;color:var(--purple)}
