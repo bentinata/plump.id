@@ -23,7 +23,8 @@ listed below.
 
 Store Pulumi state in the local filesystem rather than Pulumi Cloud. Encrypt
 stack secrets with Pulumi's passphrase secrets provider; keep the passphrase
-secure and back up local state separately.
+secure and back up local state separately. Supply the Cloudflare API token
+through the local environment rather than saving it in Pulumi stack config.
 
 | Cloudflare technology | Decision |
 | --- | --- |

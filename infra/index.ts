@@ -5,8 +5,7 @@ const config = new pulumi.Config();
 const cloudflareConfig = new pulumi.Config("cloudflare");
 
 const accountId = cloudflareConfig.require("accountId");
-const apiToken = cloudflareConfig.requireSecret("apiToken");
-const cloudflareProvider = new cloudflare.Provider("cloudflare", { apiToken });
+const cloudflareProvider = new cloudflare.Provider("cloudflare", {});
 
 const domain = config.get("domain") ?? "plump.id";
 const assetsDomain = config.get("assetsDomain") ?? `assets.${domain}`;
