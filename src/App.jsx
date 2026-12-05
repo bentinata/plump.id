@@ -81,7 +81,7 @@ function HomePage() {
           <img src={photo(category.image, 900)} alt="" /><span className="category-number">0{index + 1}</span><span className="category-title">{category.name}<b>↗</b></span>
         </a>)}</div>
       </section>
-      <section className="contact-section" id="contact"><p className="eyebrow">WE'RE JUST A MESSAGE AWAY</p><h2>Namaste!</h2><p>Questions about a piece? We'd love to hear from you.</p><div className="contact-links"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp us <span>↗</span></a><a href="mailto:hi@plump.id">hi@plump.id <span>↗</span></a></div></section>
+      <section className="contact-section" id="contact"><p className="eyebrow">WE'RE JUST A MESSAGE AWAY</p><h2>Namaste</h2><p>Questions about a piece? We'd love to hear from you.</p><div className="contact-links"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp us <span>↗</span></a><a href="mailto:hi@plump.id">hi@plump.id <span>↗</span></a></div></section>
     </main>
     <footer className="site-footer"><a className="wordmark" href="/" aria-label="Plump home"><img className="brand-logo" src={logo} alt="Plump ID" /></a><p>South Asian charm. Everyday comfort.</p><span>© 2026 PLUMP</span></footer>
   </>;

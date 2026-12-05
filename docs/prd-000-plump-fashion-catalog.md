@@ -14,8 +14,8 @@ The website is for browsing only; customers purchase through Shopee.
   collections background and brand accent. Use warm off-white backgrounds
   elsewhere, with light text on the purple section and purple footer text.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic
-  styles for hierarchy, except use Reenie Beanie from Google Fonts for the
-  "Namaste!" contact heading. Use the supplied SVG logo and favicon.
+  styles for hierarchy, except use Dawning of a New Day from Google Fonts for
+  the "Namaste" contact heading. Use the supplied SVG logo and favicon.
 - Keep the favicon `#662D91` in light mode and switch it to `#FFCE00` in dark
   mode, following the browser's color-scheme preference.
 - Keep navigation at the top right.
