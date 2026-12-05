@@ -10,9 +10,9 @@ The website is for browsing only; customers purchase through Shopee.
 
 ## Experience
 
-- Use `#FFCE07` for the header background and `#662D91` as the brand accent.
-  Use the same yellow for the collections section, with warm off-white
-  backgrounds elsewhere, dark plum text, and muted neutral tones.
+- Use `#FFCE07` for the header background and `#662D91` for the collections
+  section and brand accent. Use warm off-white backgrounds elsewhere, with
+  high-contrast light text on the purple section.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic
   styles for hierarchy. Use a temporary text wordmark at the top left until
   the owner adds a logo through their preferred workflow.
