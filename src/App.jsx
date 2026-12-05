@@ -1,3 +1,82 @@
+import { useEffect, useState } from "react";
+
+const categories = [
+  { slug: "hijab-series", name: "Hijab Series", image: "photo-1583391733956-6c78276477e3" },
+  { slug: "backless-series", name: "Backless Series", image: "photo-1539109136881-3be0616acf4b" },
+  { slug: "short-kurti", name: "Short Kurti", image: "photo-1610030469983-98e550d6193c" },
+  { slug: "long-kurti", name: "Long Kurti", image: "photo-1583391733981-849840e4f3f1" },
+  { slug: "sleeveless", name: "Sleeveless", image: "photo-1534528741775-53994a69daeb" },
+  { slug: "short-sleeve-spaghetti", name: "Short Sleeve Spaghetti", image: "photo-1529139574466-a303027c1d8b" },
+];
+const slides = [
+  { image: "photo-1483985988355-763728e1935b", eyebrow: "Made to feel like you", title: "A little more you.", note: "Everyday pieces, made for your kind of comfort." },
+  { image: "photo-1485230895905-ec40ba36b9bc", eyebrow: "Find your new favorite", title: "Wear it your way.", note: "Explore easy silhouettes and thoughtful details." },
+  { image: "photo-1539109136881-3be0616acf4b", eyebrow: "The latest from Plump", title: "Good days start here.", note: "Meet the pieces you'll keep reaching for." },
+];
+const photo = (id, width = 1000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
+const whatsapp = "https://wa.me/6285733055593";
+
+function SocialIcon({ kind }) {
+  return kind === "shopee"
+    ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 13H5.2L4 8Zm4-1V5a4 4 0 0 1 8 0v2h-2V5a2 2 0 0 0-4 0v2H8Z" /></svg>
+    : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.5 1.7 4 4.4 4.2v3.2a9 9 0 0 1-4.4-1.3v6.4a6.5 6.5 0 1 1-6.5-6.5c.5 0 1 .1 1.5.2v3.4a3.2 3.2 0 1 0 1.8 2.9V3h3.2Z" /></svg>;
+}
+
+function ProductGrid({ category }) {
+  return <main className="collection-page">
+    <a className="back-link" href="/">← <span>Back to Plump</span></a>
+    <p className="eyebrow">THE PLUMP EDIT</p>
+    <h1>{category.name}</h1>
+    <p className="collection-intro">A closer look at the pieces in this collection.</p>
+    <div className="product-grid">{[1, 2, 3, 4, 5, 6].map((number) => {
+      const image = categories[(number + categories.indexOf(category)) % categories.length].image;
+      return <article className="product-card" key={number}>
+        <img src={photo(image, 700)} alt={`${category.name} style ${number}`} />
+        <div className="product-caption"><h2>{category.name} Look {String(number).padStart(2, "0")}</h2><span>PL-{category.slug.slice(0, 2).toUpperCase()}0{number}</span></div>
+      </article>;
+    })}</div>
+    <footer className="page-footer"><a href={whatsapp} target="_blank" rel="noreferrer">Message us on WhatsApp ↗</a><a href="mailto:hi@plump.id">hi@plump.id</a></footer>
+  </main>;
+}
+
+function HomePage() {
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    const timer = window.setInterval(() => setSlide((current) => (current + 1) % slides.length), 5000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <>
+    <header className="site-header">
+      <a className="wordmark" href="/" aria-label="Plump home">plump<span>.id</span></a>
+      <nav className="top-nav" aria-label="Main navigation">
+        <a className="nav-contact" href="#contact">Contact</a>
+        <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
+        <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
+        <a className="nav-collections" href="#collections">Our collections <span>↘</span></a>
+      </nav>
+    </header>
+    <main>
+      <section className="hero" aria-label="Featured collection">
+        {slides.map((item, index) => <div className={`hero-slide ${index === slide ? "is-active" : ""}`} key={item.title} style={{ backgroundImage: `url(${photo(item.image, 2000)})` }} aria-hidden={index !== slide} />)}
+        <div className="hero-shade" />
+        <div className="hero-copy" key={slide}><p className="eyebrow">{slides[slide].eyebrow}</p><h1>{slides[slide].title}</h1><p>{slides[slide].note}</p><a className="light-button" href="#collections">Explore collections <span>↘</span></a></div>
+        <div className="slide-controls" aria-label="Carousel controls">{slides.map((item, index) => <button key={item.title} className={index === slide ? "active" : ""} onClick={() => setSlide(index)} aria-label={`Show slide ${index + 1}`} />)}</div>
+        <span className="slide-count">0{slide + 1} <i /> 0{slides.length}</span>
+      </section>
+      <section className="collections-section" id="collections">
+        <div className="section-heading"><div><p className="eyebrow">FIND YOUR FIT</p><h2>Our collections</h2></div><p>Pieces for every version of you.<br />Pick a collection to explore.</p></div>
+        <div className="category-grid">{categories.map((category, index) => <a className={`category-card category-${index + 1}`} href={`/?collection=${category.slug}`} target="_blank" rel="noreferrer" key={category.slug}>
+          <img src={photo(category.image, 900)} alt="" /><span className="category-number">0{index + 1}</span><span className="category-title">{category.name}<b>↗</b></span>
+        </a>)}</div>
+      </section>
+      <section className="contact-section" id="contact"><p className="eyebrow">WE'RE JUST A MESSAGE AWAY</p><h2>Say hello.</h2><p>Questions about a piece? We'd love to hear from you.</p><div className="contact-links"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp us <span>↗</span></a><a href="mailto:hi@plump.id">hi@plump.id <span>↗</span></a></div></section>
+    </main>
+    <footer className="site-footer"><a className="wordmark" href="/">plump<span>.id</span></a><p>Made for your kind of everyday.</p><span>© 2026 PLUMP</span></footer>
+  </>;
+}
+
 export default function App() {
-  return <h1>plump.id coming soon</h1>;
+  const slug = new URLSearchParams(window.location.search).get("collection");
+  const category = categories.find((item) => item.slug === slug);
+  return category ? <ProductGrid category={category} /> : <HomePage />;
 }

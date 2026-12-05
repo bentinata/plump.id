@@ -1,0 +1,29 @@
+# PRD 000: Plump fashion catalog
+
+- **Status:** Draft
+- **Date:** 2026-12-05
+
+## Goal
+
+Create a simple, responsive brand site that showcases Plump's collections.
+The website is for browsing only; customers purchase through Shopee.
+
+## Experience
+
+- Show a temporary text wordmark at the top left and navigation at the top right.
+- Provide Contact, Shopee, TikTok, and Our Collections links. Our Collections
+  scrolls to the category section; Contact scrolls to the bottom contact area.
+- Show a three-image carousel with replaceable placeholder images.
+- Show image-led links for Hijab Series, Backless Series, Short Kurti,
+  Long Kurti, Sleeveless, and Short Sleeve Spaghetti.
+- Open each category in a new tab, with a simple grid of product images,
+  titles, and product codes. Do not show prices, carts, or purchase controls.
+- At the bottom, provide only a WhatsApp contact link and an email link to
+  hi@plump.id. Shopee and TikTok links appear in the top navigation, not in
+  the bottom contact area.
+
+## Placeholder content
+
+Use replaceable sample imagery and product titles/codes. Use shopee.com and
+tiktok.com for the initial marketplace/social links. WhatsApp contact number:
++62 85733055593.
