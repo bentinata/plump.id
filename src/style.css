@@ -50,7 +50,7 @@ button{font:inherit}
 .category-title{position:absolute;z-index:1;bottom:21px;left:21px;right:20px;display:flex;justify-content:space-between;align-items:center;font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif;font-size:25px;font-weight:700}
 .category-title b{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:400;font-size:18px}
 .contact-section{text-align:center;padding:92px 20px 98px;background:var(--lilac)}
-.contact-section h2{font-family:"Dawning of a New Day",cursive;font-size:clamp(24px,calc(10.5vw - 18.67px),114px);line-height:.9;font-weight:400;letter-spacing:-.04em;margin:0 0 10px}
+.contact-section h2{font-family:"Dawning of a New Day",cursive;font-size:clamp(24px,calc(10.5vw - 18.67px),114px);line-height:.9;font-weight:400;letter-spacing:0;margin:0 0 10px}
 .contact-section>p:not(.eyebrow){font-size:13px;color:var(--muted)}
 .contact-links{display:flex;justify-content:center;gap:34px;margin-top:30px}
 .contact-links a{font-size:11px;letter-spacing:.5px;border-bottom:1px solid #aaa196;padding:10px 0}
