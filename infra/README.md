@@ -26,7 +26,6 @@ needed to decrypt stack secrets later.
 pulumi stack init dev --secrets-provider passphrase
 pulumi config set cloudflare:accountId <account-id>
 pulumi config set zoneId <existing-zone-id>
-pulumi config set wwwRecordId <existing-www-record-id>
 ```
 
 The Cloudflare provider reads `CLOUDFLARE_API_TOKEN` from the environment, so

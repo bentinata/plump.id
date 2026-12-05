@@ -9,7 +9,6 @@ const cloudflareProvider = new cloudflare.Provider("cloudflare", {});
 
 const domain = config.get("domain") ?? "plump.id";
 const zoneId = config.require("zoneId");
-const wwwRecordId = config.require("wwwRecordId");
 const assetsDomain = config.get("assetsDomain") ?? `assets.${domain}`;
 const projectName = config.get("pagesProjectName") ?? "plump-id";
 const productionBranch = config.get("productionBranch") ?? "main";
@@ -28,23 +27,6 @@ const zone = new cloudflare.Zone(
   {
     provider: cloudflareProvider,
     import: zoneId,
-    protect: true,
-  },
-);
-
-const wwwRecord = new cloudflare.DnsRecord(
-  "www-record",
-  {
-    zoneId: zone.id,
-    name: `www.${domain}`,
-    type: "CNAME",
-    content: domain,
-    ttl: 1,
-    proxied: true,
-  },
-  {
-    provider: cloudflareProvider,
-    import: `${zoneId}/${wwwRecordId}`,
     protect: true,
   },
 );
