@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import logo from "../FAV SVG-01.svg";
 
 const categories = [
   { slug: "hijab-series", name: "Hijab Series", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "photo-1583391733956-6c78276477e3" },
@@ -25,7 +26,7 @@ function SocialIcon({ kind }) {
 function ProductGrid({ category }) {
   return <>
     <header className="site-header">
-      <a className="wordmark" href="/" aria-label="Plump home">plump<span>.id</span></a>
+      <a className="wordmark" href="/" aria-label="Plump home"><img className="brand-logo" src={logo} alt="Plump ID" /></a>
       <nav className="top-nav" aria-label="Social links">
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
         <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
@@ -56,7 +57,7 @@ function HomePage() {
   }, []);
   return <>
     <header className="site-header">
-      <a className="wordmark" href="/" aria-label="Plump home">plump<span>.id</span></a>
+      <a className="wordmark" href="/" aria-label="Plump home"><img className="brand-logo" src={logo} alt="Plump ID" /></a>
       <nav className="top-nav" aria-label="Main navigation">
         <a className="nav-contact" href="#contact">Contact</a>
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
@@ -80,7 +81,7 @@ function HomePage() {
       </section>
       <section className="contact-section" id="contact"><p className="eyebrow">WE'RE JUST A MESSAGE AWAY</p><h2>Say hello.</h2><p>Questions about a piece? We'd love to hear from you.</p><div className="contact-links"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp us <span>↗</span></a><a href="mailto:hi@plump.id">hi@plump.id <span>↗</span></a></div></section>
     </main>
-    <footer className="site-footer"><a className="wordmark" href="/" aria-label="Plump home">plump<span>.id</span></a><p>South Asian charm. Everyday comfort.</p><span>© 2026 PLUMP</span></footer>
+    <footer className="site-footer"><a className="wordmark" href="/" aria-label="Plump home"><img className="brand-logo" src={logo} alt="Plump ID" /></a><p>South Asian charm. Everyday comfort.</p><span>© 2026 PLUMP</span></footer>
   </>;
 }
 
