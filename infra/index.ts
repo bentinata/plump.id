@@ -38,7 +38,6 @@ const pagesProject = new cloudflare.PagesProject(
         owner: githubOwner,
         repoName: githubRepository,
         productionBranch,
-        deploymentsEnabled: true,
         productionDeploymentsEnabled: true,
         previewDeploymentSetting: "all",
         prCommentsEnabled: true,
