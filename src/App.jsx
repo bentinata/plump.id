@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import logoSvg from "../FAV SVG-01.svg?raw";
 
-const logo = `data:image/svg+xml,${encodeURIComponent(logoSvg.replaceAll("#662D91", "#6600BF"))}`;
+const logo = `data:image/svg+xml,${encodeURIComponent(logoSvg)}`;
 
 const categories = [
   { slug: "hijab-series", name: "Hijab Series", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "photo-1583391733956-6c78276477e3" },
