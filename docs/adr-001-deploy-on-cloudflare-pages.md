@@ -1,6 +1,6 @@
-# ADR 001: Deploy the website to Cloudflare Pages
+# ADR 001: Deploy to Cloudflare Pages and manage infrastructure as code
 
-- **Status:** Accepted
+- **Status:** Cloudflare Pages accepted; Pulumi under evaluation
 - **Date:** 2026-12-05
 
 ## Context
@@ -8,7 +8,8 @@
 The website is a Vite-built static site. The site should deploy automatically
 when the production branch is updated, while allowing an individual push to
 skip deployment when needed. Product photos should be served separately from
-the website repository.
+the website repository. Cloudflare resources should be managed as code in
+`infra/`.
 
 ## Decision
 
@@ -16,6 +17,9 @@ Use Cloudflare Pages with Git integration to host the website. Cloudflare
 Pages builds and deploys the site when changes are pushed to the production
 branch. A commit message prefixed with `[CI Skip]` skips that Pages deployment
 while still pushing the commit to GitHub.
+
+Pulumi is the current IaC candidate for managing Cloudflare resources from
+`infra/`, but it is still being evaluated and is not yet an accepted choice.
 
 | Cloudflare technology | Decision |
 | --- | --- |
@@ -26,12 +30,15 @@ while still pushing the commit to GitHub.
 | Email Routing | Not selected. Decide separately whether the site needs forwarding or a full mailbox provider. |
 
 Do not add binary assets to Git. Store public product photos and other binary
-assets in R2. Uploading local assets to R2 is separate from deploying the
-Pages build; automating both in one local command can be added when the local
-asset-folder workflow is established.
+assets in R2. Uploading and downloading the actual image files is separate
+from managing the bucket configuration and needs a separate tool or script.
 
-The infrastructure-as-code tool for Cloudflare resources is being explored
-separately in ADR 002.
+Evaluate Pulumi for managing the Pages project and Git source/build
+configuration, custom domain and DNS records, R2 bucket and custom domain,
+and Cache Rules. Include Email Routing only if that service is selected.
+Confirm provider coverage and workflow before adopting Pulumi. Cloudflare's
+GitHub authorization and email destination verification may require one-time
+manual steps.
 
 ## Consequences
 
@@ -43,5 +50,6 @@ separately in ADR 002.
 - Product assets are served from R2 rather than bundled into the Pages site.
 - R2 asset upload and download remain separate from the Pages Git deployment;
   the asset-sync workflow is not decided here.
-- Email setup and infrastructure-as-code for account-level resources remain
-  separate decisions.
+- Pulumi adoption remains an open decision; no infrastructure implementation
+  should begin until the evaluation is complete.
+- Email setup remains a separate decision.
