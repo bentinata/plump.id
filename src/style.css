@@ -56,9 +56,9 @@ button{font:inherit}
 .collection-page{max-width:1280px;margin:auto;padding:42px 7% 30px}
 .back-link{display:inline-flex;gap:9px;align-items:center;font-size:13px}
 .collection-page>.eyebrow{margin:57px 0 8px;color:var(--purple)}
+.collection-page>.collection-message{text-transform:none;letter-spacing:.4px}
 .collection-page>h1{font-size:clamp(42px,6vw,68px);margin:0}
 .collection-intro{font-size:13px;color:var(--muted);margin:12px 0 35px}
-.shop-note{font-size:12px;color:var(--muted);margin:-20px 0 35px}
 .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}
 .product-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--lilac)}
 .product-caption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-top:13px}
