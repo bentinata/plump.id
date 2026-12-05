@@ -32,7 +32,7 @@ button{font:inherit}
 .slide-controls button.active{background:white}
 .slide-count{position:absolute;right:7.2%;bottom:32px;font-size:10px;letter-spacing:2px}
 .slide-count i{display:inline-block;width:32px;height:1px;background:#fff;margin:0 11px 3px}
-.collections-section{padding:112px 9% 120px;max-width:1600px;margin:auto}
+.collections-section{padding:112px 9% 120px;max-width:1600px;margin:auto;background:var(--yellow)}
 .section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px}
 .section-heading .eyebrow,.contact-section .eyebrow{color:var(--purple);margin:0 0 11px}
 .section-heading h2{font-size:48px;margin:0}
