@@ -68,7 +68,7 @@ function HomePage() {
       <section className="hero" aria-label="Featured collection">
         {slides.map((item, index) => <div className={`hero-slide ${index === slide ? "is-active" : ""}`} key={item.title} style={{ backgroundImage: `url(${photo(item.image, 2000)})` }} aria-hidden={index !== slide} />)}
         <div className="hero-shade" />
-        <div className="hero-copy" key={slide}><h1>{slides[slide].title}</h1><p className="hero-tagline">{slides[slide].tagline}</p><p className="hero-description">{slides[slide].note}</p><a className="light-button" href="#collections">Explore collections <span>↘</span></a></div>
+        <div className="hero-copy" key={slide}><h1 className={slide === 0 ? "hero-title-smaller" : ""}>{slides[slide].title}</h1><p className="hero-tagline">{slides[slide].tagline}</p><p className="hero-description">{slides[slide].note}</p><a className="light-button" href="#collections">Explore collections <span>↘</span></a></div>
         <div className="slide-controls" aria-label="Carousel controls">{slides.map((item, index) => <button key={item.title} className={index === slide ? "active" : ""} onClick={() => setSlide(index)} aria-label={`Show slide ${index + 1}`} />)}</div>
         <span className="slide-count">0{slide + 1} <i /> 0{slides.length}</span>
       </section>
