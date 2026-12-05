@@ -74,7 +74,7 @@ function HomePage() {
         <span className="slide-count">0{slide + 1} <i /> 0{slides.length}</span>
       </section>
       <section className="collections-section" id="collections">
-        <div className="section-heading"><div><p className="eyebrow">FIND YOUR FIT</p><h2>Our collections</h2></div><p>A fresh take on South Asian dressing.<br />Reimagined with Indonesian flair.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">FIND YOUR KURTI</p><h2>Our collections</h2></div><p>A fresh take on South Asian dressing.<br />Reimagined with Indonesian flair.</p></div>
         <div className="category-grid">{categories.map((category, index) => <a className={`category-card category-${index + 1}`} href={`/?collection=${category.slug}`} target="_blank" rel="noreferrer" key={category.slug}>
           <img src={photo(category.image, 900)} alt="" /><span className="category-number">0{index + 1}</span><span className="category-title">{category.name}<b>↗</b></span>
         </a>)}</div>
