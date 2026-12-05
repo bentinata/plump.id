@@ -21,6 +21,10 @@ while still pushing the commit to GitHub.
 Use Pulumi with TypeScript in `infra/` to manage the Cloudflare resources
 listed below.
 
+Store Pulumi state in the local filesystem rather than Pulumi Cloud. Encrypt
+stack secrets with Pulumi's passphrase secrets provider; keep the passphrase
+secure and back up local state separately.
+
 | Cloudflare technology | Decision |
 | --- | --- |
 | Pages | Host the Vite site; connect the GitHub repository and build `dist/` on production-branch pushes. |
@@ -50,4 +54,6 @@ Email Routing is excluded until that service is selected.
   the asset-sync workflow is not decided here.
 - Pulumi TypeScript code is kept under `infra/`; credentials and state secrets
   are kept out of Git.
+- Pulumi state remains on the local machine, so it is not shared or backed up
+  automatically. The passphrase is required to decrypt stack secrets.
 - Email setup remains a separate decision.

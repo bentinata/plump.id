@@ -5,7 +5,8 @@ connection and custom domain, and the R2 bucket and custom asset domain.
 
 ## Prerequisites
 
-- Install the Pulumi CLI and sign in to Pulumi Cloud.
+- Install the Pulumi CLI. This project uses local state and does not require
+  Pulumi Cloud.
 - Authorize Cloudflare Pages to access the `bentinata/plump.id` GitHub
   repository.
 - Create a Cloudflare API token with the permissions required for Pages, DNS,
@@ -13,13 +14,19 @@ connection and custom domain, and the R2 bucket and custom asset domain.
 
 ## Configure
 
-From this directory, create a stack and set the account ID and API token:
+From this directory, create a stack using passphrase encryption. Pulumi will
+prompt you to enter and confirm a strong passphrase; keep it safe, as it is
+needed to decrypt stack secrets later.
 
 ```sh
-pulumi stack init dev
+pulumi stack init dev --secrets-provider passphrase
 pulumi config set cloudflare:accountId <account-id>
-pulumi config set --secret cloudflare:apiToken <api-token>
+pulumi config set --secret cloudflare:apiToken
 ```
+
+When prompted, enter the Cloudflare API token without putting it in shell
+history. Local stack state is stored under `~/.pulumi`; protect and back it up
+separately.
 
 Optional project settings can be overridden with `pulumi config set`, for
 example `domain`, `assetsDomain`, `pagesProjectName`, and `assetBucketName`.

@@ -19,8 +19,8 @@ Manage the website's Cloudflare setup from the TypeScript Pulumi project in
 
 ## Steps
 
-1. Create the Pulumi TypeScript project in `infra/` and use Pulumi Cloud for
-   remote state and encrypted stack secrets.
+1. Create the Pulumi TypeScript project in `infra/` and use local state with
+   passphrase-encrypted stack secrets.
 2. Check the Cloudflare account for existing zones, Pages projects, buckets,
    DNS records, and rules before managing them; import existing resources
    rather than replacing them.
