@@ -18,10 +18,12 @@ Push after scopes are done. Do not push without asking. Do not delete untracked 
 
 ## Docs
 
-Write documention to docs/. There are 3 main kind of docs:
+Before doing anything, iterate with documents first. Write documention to docs/. There are 3 main kind of docs:
 
 - product requirement document (PRD). put it in docs/prd-xxx-short-desc.md
 - architecture decision record (ADR). put it in docs/adr-xxx-short-desc.md
 - implementation plan. put it in docs/plan-short-desc.md
 
-Both PRD and ADR starts with 000 and increment for each new one. PRD explain how the product should work and the expectations. One single PRD may spawn multiple ADR. ADR can support PRD or stand alone. Plan is for big changes.
+Both PRD and ADR starts with 000 and increment for each new one. PRD explain how the product should work and the expectations. One single PRD may spawn multiple ADR. ADR can support PRD or stand alone. Plan is for big changes
+
+Keep documents concise and short. Ask if documents are done before continuing with implementation. During implementation, it is ok to ask and modify documents, and fold the docs changes into feature implementation commits.
