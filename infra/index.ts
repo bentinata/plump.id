@@ -68,6 +68,22 @@ const pagesDomain = new cloudflare.PagesDomain(
   { provider: cloudflareProvider },
 );
 
+const siteDnsRecord = new cloudflare.DnsRecord(
+  "site-apex-record",
+  {
+    zoneId: zone.id,
+    name: domain,
+    type: "CNAME",
+    content: pagesProject.subdomain,
+    ttl: 1,
+    proxied: true,
+  },
+  {
+    provider: cloudflareProvider,
+    dependsOn: [pagesDomain],
+  },
+);
+
 const assetBucket = new cloudflare.R2Bucket(
   "asset-bucket",
   {
