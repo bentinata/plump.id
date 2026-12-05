@@ -10,13 +10,13 @@ The website is for browsing only; customers purchase through Shopee.
 
 ## Experience
 
-- Use `#FFCE07` for the header and footer backgrounds, and `#662D91` for the
+- Use `#FFE706` for the header and footer backgrounds, and `#6600BF` for the
   collections background and brand accent. Use warm off-white backgrounds
   elsewhere, with light text on the purple section and purple footer text.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic
   styles for hierarchy. Use the supplied SVG logo and favicon.
-- Keep the favicon purple in light mode and switch it to yellow in dark mode,
-  following the browser's color-scheme preference.
+- Keep the favicon `#6600BF` in light mode and switch it to `#FFE706` in dark
+  mode, following the browser's color-scheme preference.
 - Keep navigation at the top right.
 - Provide Contact, Shopee, TikTok, and Our Collections links. Our Collections
   scrolls to the category section; Contact scrolls to the bottom contact area.
