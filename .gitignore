@@ -1,2 +1,4 @@
 node_modules/
 dist/
+/infra/.pulumi/
+/infra/Pulumi.*.yaml

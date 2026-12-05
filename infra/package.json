@@ -1,0 +1,16 @@
+{
+  "name": "plump-cloudflare-infra",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pulumi TypeScript infrastructure for plump.id",
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@pulumi/cloudflare": "^6.24.0",
+    "@pulumi/pulumi": "^3.279.0"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

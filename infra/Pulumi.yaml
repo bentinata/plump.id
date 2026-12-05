@@ -1,0 +1,7 @@
+name: plump-cloudflare
+runtime:
+  name: nodejs
+  options:
+    typescript: true
+description: Cloudflare infrastructure for plump.id
+main: index.ts

@@ -1,0 +1,87 @@
+import * as pulumi from "@pulumi/pulumi";
+import * as cloudflare from "@pulumi/cloudflare";
+
+const config = new pulumi.Config();
+const cloudflareConfig = new pulumi.Config("cloudflare");
+
+const accountId = cloudflareConfig.require("accountId");
+const apiToken = cloudflareConfig.requireSecret("apiToken");
+const cloudflareProvider = new cloudflare.Provider("cloudflare", { apiToken });
+
+const domain = config.get("domain") ?? "plump.id";
+const assetsDomain = config.get("assetsDomain") ?? `assets.${domain}`;
+const projectName = config.get("pagesProjectName") ?? "plump-id";
+const productionBranch = config.get("productionBranch") ?? "main";
+const githubOwner = config.get("githubOwner") ?? "bentinata";
+const githubRepository = config.get("githubRepository") ?? "plump.id";
+const bucketName = config.get("assetBucketName") ?? "plump-id-assets";
+
+const zone = cloudflare.getZoneOutput(
+  { filter: { name: domain } },
+  { provider: cloudflareProvider },
+);
+
+const pagesProject = new cloudflare.PagesProject(
+  "pages",
+  {
+    accountId,
+    name: projectName,
+    productionBranch,
+    buildConfig: {
+      buildCaching: true,
+      buildCommand: "npm run build",
+      destinationDir: "dist",
+      rootDir: "/",
+    },
+    source: {
+      type: "github",
+      config: {
+        owner: githubOwner,
+        repoName: githubRepository,
+        productionBranch,
+        deploymentsEnabled: true,
+        productionDeploymentsEnabled: true,
+        previewDeploymentSetting: "all",
+        prCommentsEnabled: true,
+      },
+    },
+  },
+  { provider: cloudflareProvider },
+);
+
+const pagesDomain = new cloudflare.PagesDomain(
+  "site-domain",
+  {
+    accountId,
+    projectName: pagesProject.name,
+    name: domain,
+  },
+  { provider: cloudflareProvider },
+);
+
+const assetBucket = new cloudflare.R2Bucket(
+  "asset-bucket",
+  {
+    accountId,
+    name: bucketName,
+    storageClass: "Standard",
+  },
+  { provider: cloudflareProvider },
+);
+
+const assetDomain = new cloudflare.R2CustomDomain(
+  "asset-domain",
+  {
+    accountId,
+    bucketName: assetBucket.name,
+    domain: assetsDomain,
+    enabled: true,
+    zoneId: zone.id,
+  },
+  { provider: cloudflareProvider },
+);
+
+export const pagesProjectName = pagesProject.name;
+export const siteDomain = pagesDomain.name;
+export const assetBucketName = assetBucket.name;
+export const assetDomainName = assetDomain.domain;
