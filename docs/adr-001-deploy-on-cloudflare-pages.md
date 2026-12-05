@@ -5,23 +5,21 @@
 
 ## Context
 
-The website is a Vite-built static site. Code is pushed to GitHub, but waiting
-for a hosted build pipeline slows down deployment. Product photos should be
-served separately from the website repository.
+The website is a Vite-built static site. The site should deploy automatically
+when the production branch is updated, while allowing an individual push to
+skip deployment when needed. Product photos should be served separately from
+the website repository.
 
 ## Decision
 
-Use Cloudflare Pages Direct Upload to host the website. Build locally with
-`npm run build`, then deploy the generated `dist/` directory from the local
-machine using Cloudflare's Wrangler CLI. Keep GitHub as the code repository;
-`git push` and deployment are separate actions.
-
-The local deploy flow is `npm run build` followed by
-`npx wrangler pages deploy dist --project-name=<project-name>`.
+Use Cloudflare Pages with Git integration to host the website. Cloudflare
+Pages builds and deploys the site when changes are pushed to the production
+branch. A commit message prefixed with `[CI Skip]` skips that Pages deployment
+while still pushing the commit to GitHub.
 
 | Cloudflare technology | Decision |
 | --- | --- |
-| Pages | Host and deploy the static website from `dist/`. |
+| Pages | Host the Vite site; connect the GitHub repository and build `dist/` on production-branch pushes. |
 | R2 | Store public product photos and other binary assets outside Git. |
 | Custom domain and DNS | Serve the site on `plump.id` and assets from a dedicated subdomain such as `assets.plump.id`; manage DNS through Cloudflare. |
 | Cache Rules | Cache R2 assets through the custom domain. Use a short cache lifetime or purge the logo URL when replacing an asset at the same URL. |
@@ -32,19 +30,18 @@ assets in R2. Uploading local assets to R2 is separate from deploying the
 Pages build; automating both in one local command can be added when the local
 asset-folder workflow is established.
 
-Use Wrangler for Pages deployment. Do not adopt Terraform or Pulumi as part of
-this deployment decision; provisioning DNS, R2, and Cache Rules as
-infrastructure-as-code can be decided separately.
+The infrastructure-as-code tool for Cloudflare resources is being explored
+separately in ADR 002.
 
 ## Consequences
 
-- A local deployment avoids waiting for a GitHub-hosted build pipeline.
-- The developer must build and deploy from a machine with Wrangler
-  authenticated to Cloudflare.
-- Pushing code to GitHub does not deploy the site; deployment must be run
-  separately from the local machine.
+- A normal push to the production branch deploys the site through Cloudflare
+  Pages.
+- A `[CI Skip]` commit-message prefix skips that commit's Pages deployment.
+- Skipped changes remain in Git and will be included in a later deployment
+  triggered by a normal push.
 - Product assets are served from R2 rather than bundled into the Pages site.
-- Because this is a Direct Upload project, changing to Git integration later
-  requires creating a new Pages project.
+- R2 asset upload and download remain separate from the Pages Git deployment;
+  the asset-sync workflow is not decided here.
 - Email setup and infrastructure-as-code for account-level resources remain
   separate decisions.
