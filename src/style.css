@@ -1,4 +1,4 @@
-:root{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif;color:#321b40;background:#fffaf0;font-synthesis:none;text-rendering:optimizeLegibility;font-smooth:always;font-weight:400;--ink:#321b40;--purple:#6600bf;--yellow:#ffe706;--muted:#796d7f;--paper:#fffaf0;--line:#e8ddb8;--lilac:#f1e8f8}
+:root{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif;color:#321b40;background:#fffaf0;font-synthesis:none;text-rendering:optimizeLegibility;font-smooth:always;font-weight:400;--ink:#321b40;--purple:#6600bf;--yellow:#ffce00;--muted:#796d7f;--paper:#fffaf0;--line:#e8ddb8;--lilac:#f1e8f8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;min-width:320px}
