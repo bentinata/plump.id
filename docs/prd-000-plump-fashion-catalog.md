@@ -10,7 +10,13 @@ The website is for browsing only; customers purchase through Shopee.
 
 ## Experience
 
-- Show a temporary text wordmark at the top left and navigation at the top right.
+- Use `#FFCE07` for the header background and `#662D91` as the brand accent.
+  Pair them with warm off-white backgrounds, dark plum text, and muted neutral
+  tones for the rest of the palette.
+- Use SF Pro Display throughout, varying regular, medium, bold, and italic
+  styles for hierarchy. Keep the temporary text wordmark at the top left until
+  the owner supplies a logo; display the supplied purple logo when available.
+- Keep navigation at the top right.
 - Provide Contact, Shopee, TikTok, and Our Collections links. Our Collections
   scrolls to the category section; Contact scrolls to the bottom contact area.
 - Show a three-image carousel with replaceable placeholder images.

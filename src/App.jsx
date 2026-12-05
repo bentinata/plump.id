@@ -22,6 +22,14 @@ function SocialIcon({ kind }) {
     : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.5 1.7 4 4.4 4.2v3.2a9 9 0 0 1-4.4-1.3v6.4a6.5 6.5 0 1 1-6.5-6.5c.5 0 1 .1 1.5.2v3.4a3.2 3.2 0 1 0 1.8 2.9V3h3.2Z" /></svg>;
 }
 
+function BrandLogo() {
+  return <svg className="brand-logo" viewBox="0 0 260 72" role="img" aria-label="Plump ID">
+    <text x="0" y="55" className="brand-logo-type">Plump</text>
+    <circle cx="224" cy="47" r="23" />
+    <text x="224" y="53" className="brand-logo-id">ID</text>
+  </svg>;
+}
+
 function ProductGrid({ category }) {
   return <main className="collection-page">
     <a className="back-link" href="/">← <span>Back to Plump</span></a>
@@ -47,7 +55,7 @@ function HomePage() {
   }, []);
   return <>
     <header className="site-header">
-      <a className="wordmark" href="/" aria-label="Plump home">plump<span>.id</span></a>
+      <a className="wordmark" href="/" aria-label="Plump home"><BrandLogo /></a>
       <nav className="top-nav" aria-label="Main navigation">
         <a className="nav-contact" href="#contact">Contact</a>
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
@@ -71,7 +79,7 @@ function HomePage() {
       </section>
       <section className="contact-section" id="contact"><p className="eyebrow">WE'RE JUST A MESSAGE AWAY</p><h2>Say hello.</h2><p>Questions about a piece? We'd love to hear from you.</p><div className="contact-links"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp us <span>↗</span></a><a href="mailto:hi@plump.id">hi@plump.id <span>↗</span></a></div></section>
     </main>
-    <footer className="site-footer"><a className="wordmark" href="/">plump<span>.id</span></a><p>Made for your kind of everyday.</p><span>© 2026 PLUMP</span></footer>
+    <footer className="site-footer"><a className="wordmark" href="/" aria-label="Plump home"><BrandLogo /></a><p>Made for your kind of everyday.</p><span>© 2026 PLUMP</span></footer>
   </>;
 }
 
