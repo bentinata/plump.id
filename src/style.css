@@ -20,10 +20,10 @@ button{font:inherit}
 .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,16,14,.50),rgba(18,16,14,.13) 66%,rgba(18,16,14,.08))}
 .hero-copy{position:absolute;top:50%;left:12%;transform:translateY(-46%);max-width:520px;animation:reveal .55s ease both}
 .eyebrow{font-size:10px;letter-spacing:2px;font-weight:600;text-transform:uppercase}
-.hero-copy .eyebrow{color:var(--yellow)}
 .hero-copy h1,.section-heading h2,.contact-section h2,.collection-page>h1{font-family:"SF Pro Display",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;letter-spacing:-1.5px}
 .hero-copy h1{font-size:clamp(54px,7.5vw,92px);line-height:1.02;margin:20px 0;font-style:italic}
-.hero-copy>p:not(.eyebrow){font-size:14px;color:#f1eeea;margin-bottom:32px}
+.hero-copy .hero-tagline{font-size:17px;color:var(--yellow);font-weight:600;margin:-7px 0 12px}
+.hero-copy .hero-description{max-width:500px;font-size:13px;line-height:1.7;color:#f1eeea;margin:0 0 28px}
 .light-button{display:inline-flex;gap:35px;align-items:center;border:1px solid rgba(255,255,255,.75);padding:15px 18px;font-size:10px;text-transform:uppercase;letter-spacing:1.1px}
 .light-button span{font-size:16px}
 .slide-controls{position:absolute;left:12%;bottom:39px;display:flex;gap:8px}

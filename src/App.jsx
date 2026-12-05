@@ -10,9 +10,9 @@ const categories = [
   { slug: "short-sleeve-spaghetti", name: "Short Sleeve & Spaghetti", description: "For warmer days and effortless looks. Lightweight, feminine, and made for easy layering.", image: "photo-1529139574466-a303027c1d8b" },
 ];
 const slides = [
-  { image: "photo-1483985988355-763728e1935b", eyebrow: "Made to feel like you", title: "A little more you.", note: "Everyday pieces, made for your kind of comfort." },
-  { image: "photo-1485230895905-ec40ba36b9bc", eyebrow: "Find your new favorite", title: "Wear it your way.", note: "Explore easy silhouettes and thoughtful details." },
-  { image: "photo-1539109136881-3be0616acf4b", eyebrow: "The latest from Plump", title: "Good days start here.", note: "Meet the pieces you'll keep reaching for." },
+  { image: "photo-1483985988355-763728e1935b", title: "A little curve, a little charm.", tagline: "Made to flatter.", note: "Feminine silhouettes with corset-back details, blending South Asian influences and batik-inspired prints into effortless everyday wear." },
+  { image: "photo-1485230895905-ec40ba36b9bc", title: "A touch of tradition.", tagline: "Shaped your way.", note: "Modern South Asian-inspired pieces with flattering corset backs, bringing a little culture and a lot of femininity into everyday dressing." },
+  { image: "photo-1539109136881-3be0616acf4b", title: "Feel good in your shape.", tagline: "Naturally feminine.", note: "Thoughtfully designed corset backs, effortless cuts, and a mix of South Asian and Indonesian influences for a style that feels uniquely yours." },
 ];
 const photo = (id, width = 1000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 const whatsapp = "https://wa.me/6285733055593";
@@ -69,7 +69,7 @@ function HomePage() {
       <section className="hero" aria-label="Featured collection">
         {slides.map((item, index) => <div className={`hero-slide ${index === slide ? "is-active" : ""}`} key={item.title} style={{ backgroundImage: `url(${photo(item.image, 2000)})` }} aria-hidden={index !== slide} />)}
         <div className="hero-shade" />
-        <div className="hero-copy" key={slide}><p className="eyebrow">{slides[slide].eyebrow}</p><h1>{slides[slide].title}</h1><p>{slides[slide].note}</p><a className="light-button" href="#collections">Explore collections <span>↘</span></a></div>
+        <div className="hero-copy" key={slide}><h1>{slides[slide].title}</h1><p className="hero-tagline">{slides[slide].tagline}</p><p className="hero-description">{slides[slide].note}</p><a className="light-button" href="#collections">Explore collections <span>↘</span></a></div>
         <div className="slide-controls" aria-label="Carousel controls">{slides.map((item, index) => <button key={item.title} className={index === slide ? "active" : ""} onClick={() => setSlide(index)} aria-label={`Show slide ${index + 1}`} />)}</div>
         <span className="slide-count">0{slide + 1} <i /> 0{slides.length}</span>
       </section>

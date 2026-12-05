@@ -18,7 +18,8 @@ The website is for browsing only; customers purchase through Shopee.
 - Keep navigation at the top right.
 - Provide Contact, Shopee, TikTok, and Our Collections links. Our Collections
   scrolls to the category section; Contact scrolls to the bottom contact area.
-- Show a three-image carousel with replaceable placeholder images.
+- Show a three-image carousel with replaceable images and brand-specific
+  headlines, taglines, and supporting descriptions.
 - Show image-led links for Hijab Series, Backless Series, Short Kurti,
   Long Kurti, Sleeveless, and Short Sleeve & Spaghetti.
 - Open each category in a new tab, with a simple grid of product images,
