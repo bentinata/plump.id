@@ -34,10 +34,9 @@ function ProductGrid({ category }) {
     </header>
     <main className="collection-page">
       <a className="back-link" href="/">← <span>Back to Homepage</span></a>
-      <p className="eyebrow">Showcase only.</p>
       <h1>{category.name}</h1>
       <p className="collection-intro">{category.description}</p>
-      <p className="shop-note">Shop via <a href="https://shopee.com" target="_blank" rel="noreferrer">Shopee</a> or <a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>.</p>
+      <p className="shop-note">Showcase only. Shop via Shopee or WhatsApp.</p>
       <div className="product-grid">{[1, 2, 3, 4, 5, 6].map((number) => {
         const image = categories[(number + categories.indexOf(category)) % categories.length].image;
         return <article className="product-card" key={number}>
