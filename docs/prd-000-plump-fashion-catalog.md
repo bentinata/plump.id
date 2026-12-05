@@ -15,7 +15,7 @@ The website is for browsing only; customers purchase through Shopee.
   elsewhere, with light text on the purple section and purple footer text.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic
   styles for hierarchy, except use Reenie Beanie from Google Fonts for the
-  "Say hello." heading. Use the supplied SVG logo and favicon.
+  "Namaste!" contact heading. Use the supplied SVG logo and favicon.
 - Keep the favicon `#662D91` in light mode and switch it to `#FFCE00` in dark
   mode, following the browser's color-scheme preference.
 - Keep navigation at the top right.
