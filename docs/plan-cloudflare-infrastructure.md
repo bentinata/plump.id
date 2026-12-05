@@ -1,0 +1,36 @@
+# Plan: Cloudflare infrastructure in Pulumi
+
+## Goal
+
+Manage the website's Cloudflare setup from the TypeScript Pulumi project in
+`infra/`, while keeping product image files out of Git.
+
+## Scope
+
+- Create or import the Cloudflare Pages project and configure its GitHub source,
+  production branch, and Vite build output.
+- Configure the site's Pages custom domain and Cloudflare DNS records.
+- Create the R2 bucket and connect its asset subdomain.
+- Add a Cache Rule for public R2 assets.
+- Keep email routing and R2 object upload/download workflows out of scope until
+  those requirements are decided.
+
+## Steps
+
+1. Create the Pulumi TypeScript project, choose a state backend, and configure
+   the Cloudflare provider.
+2. Check the Cloudflare account for existing zones, Pages projects, buckets,
+   DNS records, and rules before managing them; import existing resources
+   rather than replacing them.
+3. Define the agreed Cloudflare resources in Pulumi code.
+4. Review the Pulumi preview and resolve any unexpected changes before
+   applying them.
+5. Document the separate workflow for uploading and downloading R2 objects.
+
+## Prerequisites and safety
+
+- Cloudflare account ID and a scoped API token must be provided outside Git.
+- GitHub must be authorized for Cloudflare Pages; this may require a manual
+  authorization step.
+- Do not run `pulumi up` until the preview has been reviewed and the user
+  confirms applying infrastructure changes.

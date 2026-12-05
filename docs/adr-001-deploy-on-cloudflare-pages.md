@@ -1,6 +1,6 @@
 # ADR 001: Deploy to Cloudflare Pages and manage infrastructure as code
 
-- **Status:** Cloudflare Pages accepted; Pulumi under evaluation
+- **Status:** Accepted
 - **Date:** 2026-12-05
 
 ## Context
@@ -18,8 +18,8 @@ Pages builds and deploys the site when changes are pushed to the production
 branch. A commit message prefixed with `[CI Skip]` skips that Pages deployment
 while still pushing the commit to GitHub.
 
-Pulumi is the current IaC candidate for managing Cloudflare resources from
-`infra/`, but it is still being evaluated and is not yet an accepted choice.
+Use Pulumi with TypeScript in `infra/` to manage the Cloudflare resources
+listed below.
 
 | Cloudflare technology | Decision |
 | --- | --- |
@@ -33,12 +33,10 @@ Do not add binary assets to Git. Store public product photos and other binary
 assets in R2. Uploading and downloading the actual image files is separate
 from managing the bucket configuration and needs a separate tool or script.
 
-Evaluate Pulumi for managing the Pages project and Git source/build
-configuration, custom domain and DNS records, R2 bucket and custom domain,
-and Cache Rules. Include Email Routing only if that service is selected.
-Confirm provider coverage and workflow before adopting Pulumi. Cloudflare's
-GitHub authorization and email destination verification may require one-time
-manual steps.
+Pulumi will manage the Pages project and Git source/build configuration,
+custom domain and DNS records, R2 bucket and custom domain, and Cache Rules.
+Cloudflare's GitHub authorization may require a one-time manual step.
+Email Routing is excluded until that service is selected.
 
 ## Consequences
 
@@ -50,6 +48,6 @@ manual steps.
 - Product assets are served from R2 rather than bundled into the Pages site.
 - R2 asset upload and download remain separate from the Pages Git deployment;
   the asset-sync workflow is not decided here.
-- Pulumi adoption remains an open decision; no infrastructure implementation
-  should begin until the evaluation is complete.
+- Pulumi TypeScript code is kept under `infra/`; credentials and state secrets
+  are kept out of Git.
 - Email setup remains a separate decision.
