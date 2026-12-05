@@ -10,6 +10,12 @@ Do not commit:
 
 Explain to user why these are better to not be committed.
 
+## Source Control
+
+Pull changes when start working. Do it again every once in a while, especially after working on significant features.
+
+Push after scopes are done. Do not push without asking. Do not delete untracked files. Ask confirmation before doing destructive actions.
+
 ## Docs
 
 Write documention to docs/. There are 3 main kind of docs:
