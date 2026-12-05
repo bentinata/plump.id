@@ -24,20 +24,29 @@ function SocialIcon({ kind }) {
 }
 
 function ProductGrid({ category }) {
-  return <main className="collection-page">
-    <a className="back-link" href="/">← <span>Back to Plump</span></a>
-    <p className="eyebrow">THE PLUMP EDIT</p>
-    <h1>{category.name}</h1>
-    <p className="collection-intro">A closer look at the pieces in this collection.</p>
-    <div className="product-grid">{[1, 2, 3, 4, 5, 6].map((number) => {
-      const image = categories[(number + categories.indexOf(category)) % categories.length].image;
-      return <article className="product-card" key={number}>
-        <img src={photo(image, 700)} alt={`${category.name} style ${number}`} />
-        <div className="product-caption"><h2>{category.name} Look {String(number).padStart(2, "0")}</h2><span>PL-{category.slug.slice(0, 2).toUpperCase()}0{number}</span></div>
-      </article>;
-    })}</div>
-    <footer className="page-footer"><a href={whatsapp} target="_blank" rel="noreferrer">Message us on WhatsApp ↗</a><a href="mailto:hi@plump.id">hi@plump.id</a></footer>
-  </main>;
+  return <>
+    <header className="site-header">
+      <a className="wordmark" href="/" aria-label="Plump home"><img className="brand-logo" src={logo} alt="Plump ID" /></a>
+      <nav className="top-nav" aria-label="Social links">
+        <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
+        <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
+      </nav>
+    </header>
+    <main className="collection-page">
+      <a className="back-link" href="/">← <span>Back to Plump</span></a>
+      <p className="eyebrow">THE PLUMP EDIT</p>
+      <h1>{category.name}</h1>
+      <p className="collection-intro">A closer look at the pieces in this collection.</p>
+      <div className="product-grid">{[1, 2, 3, 4, 5, 6].map((number) => {
+        const image = categories[(number + categories.indexOf(category)) % categories.length].image;
+        return <article className="product-card" key={number}>
+          <img src={photo(image, 700)} alt={`${category.name} style ${number}`} />
+          <div className="product-caption"><h2>{category.name} Look {String(number).padStart(2, "0")}</h2><span>PL-{category.slug.slice(0, 2).toUpperCase()}0{number}</span></div>
+        </article>;
+      })}</div>
+      <footer className="page-footer"><a href={whatsapp} target="_blank" rel="noreferrer">Message us on WhatsApp ↗</a><a href="mailto:hi@plump.id">hi@plump.id</a></footer>
+    </main>
+  </>;
 }
 
 function HomePage() {
