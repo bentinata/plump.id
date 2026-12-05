@@ -14,7 +14,8 @@ The website is for browsing only; customers purchase through Shopee.
   Pair them with warm off-white backgrounds, dark plum text, and muted neutral
   tones for the rest of the palette.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic
-  styles for hierarchy. Display the supplied purple logo at the top left.
+  styles for hierarchy. Use a temporary text wordmark at the top left until
+  the owner adds a logo through their preferred workflow.
 - Keep navigation at the top right.
 - Provide Contact, Shopee, TikTok, and Our Collections links. Our Collections
   scrolls to the category section; Contact scrolls to the bottom contact area.
