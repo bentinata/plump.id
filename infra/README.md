@@ -1,7 +1,9 @@
 # Cloudflare infrastructure
 
 This Pulumi TypeScript project manages the Cloudflare Pages project, its GitHub
-connection and custom domain, and the R2 bucket and custom asset domain.
+connection and custom domain, the imported Cloudflare DNS zone, and the R2
+bucket and custom asset domain. Domain registration and registrar settings are
+not managed here.
 
 ## Prerequisites
 
@@ -45,9 +47,9 @@ pulumi preview
 unset CLOUDFLARE_API_TOKEN
 ```
 
-Review the preview before running `pulumi up`. If the Pages project, R2 bucket,
-or other managed resources already exist, import them before applying rather
-than attempting to recreate them.
+Review the preview before running `pulumi up`. Import the existing Cloudflare
+zone, Pages project, R2 bucket, DNS records, and other resources before
+applying; do not attempt to recreate them or modify domain registration.
 
 The local stack uses passphrase encryption. Pulumi will prompt for the stack
 passphrase when needed; set `PULUMI_CONFIG_PASSPHRASE` in your shell environment
