@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import faviconSvg from "../FAV SVG-02.svg?raw";
+import faviconSvg from "../plump-favicon.svg?raw";
 import App from "./App.jsx";
 import "./style.css";
 

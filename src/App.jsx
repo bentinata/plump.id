@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logoSvg from "../FAV SVG-01.svg?raw";
+import logoSvg from "../plump-logo.svg?raw";
 
 const logo = `data:image/svg+xml,${encodeURIComponent(logoSvg)}`;
 
