@@ -64,7 +64,6 @@ function HomePage() {
         <a className="nav-contact" href="#contact">Contact</a>
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
         <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
-        <a className="nav-collections" href="#collections">Our collections <span>↘</span></a>
       </nav>
     </header>
     <main>
