@@ -5,9 +5,7 @@
 
 ## Decision
 
-Use Pulumi TypeScript in `infra/` to manage Cloudflare infrastructure. Keep state
-local, encrypt stack secrets with a passphrase, and provide the API token
-through the environment.
+Use Pulumi TypeScript in `infra/` to manage Cloudflare infrastructure. Keep state local, encrypt stack secrets with a passphrase, and provide the API token through the environment.
 
 | Cloudflare technology | Use |
 | --- | --- |
