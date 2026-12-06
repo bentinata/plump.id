@@ -1,4 +1,4 @@
-# ADR 000: Use Vite for the static website
+# ADR 000: Static React with Vite
 
 - **Status:** Accepted
 - **Date:** 2026-12-05

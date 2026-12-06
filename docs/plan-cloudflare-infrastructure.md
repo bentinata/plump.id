@@ -9,10 +9,8 @@ Manage the website's Cloudflare setup from the TypeScript Pulumi project in
 
 - Create or import the Cloudflare Pages project and configure its GitHub source,
   production branch, and Vite build output.
-- Configure the site's Pages custom domain and R2 asset custom domain; review
-  DNS behavior in the preview before applying.
-- Keep the website apex-only at `plump.id`; remove the existing `www` CNAME
-  alias and do not add `www` as a Pages custom domain.
+- Configure the site at `plump.id` and the R2 asset custom domain; review DNS
+  behavior in the preview before applying.
 - Import the existing Cloudflare DNS zone into Pulumi without changing the
   registrar or domain registration.
 - Import editable DNS records only after inspection; leave Cloudflare-managed
