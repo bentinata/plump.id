@@ -12,7 +12,7 @@ Create a simple, responsive brand site that showcases Plump's collections. The w
 - Use `#FFCE00` for the header and footer backgrounds, and `#662D91` for the collections background and brand accent. Use warm off-white backgrounds elsewhere, with light text on the purple section and purple footer text.
 - Use SF Pro Display throughout, varying regular, medium, bold, and italic styles for hierarchy, except use Dawning of a New Day from Google Fonts for the "Namaste" contact heading. Use the supplied SVG logo and favicon.
 - Keep the favicon `#662D91` in light mode and switch it to `#FFCE00` in dark mode, following the browser's color-scheme preference.
-- Use Contact, Shopee, and TikTok links in the top navigation. The hero CTA scrolls to the collections section; Contact scrolls to the bottom contact area. Keep header/footer text and icons purple on phone-sized screens.
+- Use Contact, Shopee, Instagram, and TikTok links in the top navigation, with Instagram before TikTok. The hero CTA scrolls to the collections section; Contact scrolls to the bottom contact area. Keep header/footer text and icons purple on phone-sized screens.
 - Show a three-image carousel with replaceable images and brand-specific
   headlines, taglines, and supporting descriptions.
 - Show image-led links for Hijab Series, Backless Series, Short Kurti,

@@ -22,6 +22,8 @@ const whatsapp = "https://wa.me/6285733055593";
 function SocialIcon({ kind }) {
   return kind === "shopee"
     ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 13H5.2L4 8Zm4-1V5a4 4 0 0 1 8 0v2h-2V5a2 2 0 0 0-4 0v2H8Z" /></svg>
+    : kind === "instagram"
+      ? <svg className="instagram-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.75" cy="6.5" r=".8" className="instagram-dot" /></svg>
     : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.5 1.7 4 4.4 4.2v3.2a9 9 0 0 1-4.4-1.3v6.4a6.5 6.5 0 1 1-6.5-6.5c.5 0 1 .1 1.5.2v3.4a3.2 3.2 0 1 0 1.8 2.9V3h3.2Z" /></svg>;
 }
 
@@ -31,6 +33,7 @@ function ProductGrid({ category }) {
       <a className="wordmark" href="/" aria-label="Plump home"><img className="brand-logo" src={logo} alt="Plump ID" /></a>
       <nav className="top-nav" aria-label="Social links">
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
+        <a className="icon-link" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><SocialIcon kind="instagram" /></a>
         <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
       </nav>
     </header>
@@ -63,6 +66,7 @@ function HomePage() {
       <nav className="top-nav" aria-label="Main navigation">
         <a className="nav-contact" href="#contact">Contact</a>
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
+        <a className="icon-link" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><SocialIcon kind="instagram" /></a>
         <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
       </nav>
     </header>

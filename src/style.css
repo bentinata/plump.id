@@ -13,6 +13,8 @@ button{font:inherit}
 .nav-contact{margin-right:4px}
 .icon-link{width:20px;height:22px;display:grid;place-items:center}
 .icon-link svg{width:18px;height:18px;fill:currentColor}
+.icon-link .instagram-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-link .instagram-dot{fill:currentColor;stroke:none}
 .hero{height:min(690px,calc(100svh - 88px));min-height:500px;position:relative;overflow:hidden;background:#9f9789;color:white}
 .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center 38%;opacity:0;transform:scale(1.03);transition:opacity .9s ease,transform 6s ease}
 .hero-slide.is-active{opacity:1;transform:scale(1)}
