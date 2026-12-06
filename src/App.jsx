@@ -9,7 +9,7 @@ const categories = [
   { slug: "short-kurti", name: "Short Kurti", description: "A playful take on everyday dressing. Easy, feminine, and made for effortless styling.", image: "photo-1610030469983-98e550d6193c" },
   { slug: "long-kurti", name: "Long Kurti", description: "A little more flow, a little more elegance. Timeless silhouettes with an effortlessly feminine feel.", image: "photo-1583391733981-849840e4f3f1" },
   { slug: "sleeveless", name: "Sleeveless", description: "Simple, chic, and easy to style. A fresh take on everyday femininity.", image: "photo-1534528741775-53994a69daeb" },
-  { slug: "short-sleeve-spaghetti", name: "Short Sleeve & Spaghetti", description: "For warmer days and effortless looks. Lightweight, feminine, and made for easy layering.", image: "photo-1529139574466-a303027c1d8b" },
+  { slug: "short-sleeve-spaghetti", name: "All Kurti", description: "For warmer days and effortless looks. Lightweight, feminine, and made for easy layering.", image: "photo-1529139574466-a303027c1d8b" },
 ];
 const slides = [
   { image: "photo-1483985988355-763728e1935b", title: "A little curve, a little charm.", tagline: "Made to flatter.", note: "Feminine silhouettes with corset-back details, blending South Asian influences and batik-inspired prints into effortless everyday wear." },
