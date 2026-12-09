@@ -27,3 +27,7 @@ Before doing anything, iterate with documents first. Break down big tasks into s
 Both PRD and ADR starts with 000 and increment for each new one. PRD explain how the product should work and the expectations. One single PRD may spawn multiple ADR. ADR can support PRD or stand alone. Plan is for big changes
 
 Keep documents concise and short. Ask if documents are done before continuing with implementation. During implementation, it is ok to ask and modify documents, and fold the docs changes into feature implementation commits.
+
+## Deployment
+
+To deploy, just do git push. Cloudflare will build the pages eventually.
