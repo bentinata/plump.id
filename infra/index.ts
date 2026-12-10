@@ -54,6 +54,21 @@ const pagesProject = new cloudflare.PagesProject(
         prCommentsEnabled: true,
       },
     },
+    // VITE_ASSET_URL is baked into the client bundle at build time; see
+    // docs/adr-002-asset-pipeline.md (single .env is local-only, so the
+    // production value lives here).
+    deploymentConfigs: {
+      production: {
+        envVars: {
+          VITE_ASSET_URL: { type: "plain_text", value: `https://${assetDomainHostname}/min` },
+        },
+      },
+      preview: {
+        envVars: {
+          VITE_ASSET_URL: { type: "plain_text", value: `https://${assetDomainHostname}/min` },
+        },
+      },
+    },
   },
   { provider: cloudflareProvider },
 );
