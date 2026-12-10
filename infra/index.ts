@@ -9,12 +9,12 @@ const cloudflareProvider = new cloudflare.Provider("cloudflare", {});
 
 const domain = config.get("domain") ?? "plump.id";
 const zoneId = config.require("zoneId");
-const assetsDomain = config.get("assetsDomain") ?? `assets.${domain}`;
+const assetDomainHostname = config.get("assetDomain") ?? `asset.${domain}`;
 const projectName = config.get("pagesProjectName") ?? "plump-id";
 const productionBranch = config.get("productionBranch") ?? "main";
 const githubOwner = config.get("githubOwner") ?? "bentinata";
 const githubRepository = config.get("githubRepository") ?? "plump.id";
-const bucketName = config.get("assetBucketName") ?? "plump-id-assets";
+const bucketName = config.get("assetBucketName") ?? "plump-id-asset";
 
 const zone = new cloudflare.Zone(
   "zone",
@@ -99,7 +99,7 @@ const assetDomain = new cloudflare.R2CustomDomain(
   {
     accountId,
     bucketName: assetBucket.name,
-    domain: assetsDomain,
+    domain: assetDomainHostname,
     enabled: true,
     zoneId: zone.id,
   },

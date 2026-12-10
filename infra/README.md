@@ -2,7 +2,7 @@
 
 See [ADR 001 - Cloudflare with Pulumi](/docs/adr-001-cloudflare-with-pulumi.md) for the architectural decision.
 
-This Pulumi TypeScript project manages Cloudflare Pages, the `plump.id` DNS zone, and an R2 bucket served at `assets.plump.id`. Domain registration and Cloudflare-managed DNS records remain outside Pulumi.
+This Pulumi TypeScript project manages Cloudflare Pages, the `plump.id` DNS zone, and an R2 bucket served at `asset.plump.id`. Domain registration and Cloudflare-managed DNS records remain outside Pulumi.
 
 ## Requirements
 
