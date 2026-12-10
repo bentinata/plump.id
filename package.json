@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+  "asset:pull": "node --env-file-if-exists=.env script/pull.ts",
+  "asset:optimize": "node --env-file-if-exists=.env script/optimize.ts",
+  "asset:push": "node --env-file-if-exists=.env script/push.ts"
   },
   "prettier": {
     "proseWrap": "never"
@@ -16,7 +19,9 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1188.0",
     "@vitejs/plugin-react": "^5.0.0",
+    "sharp": "^0.35.6",
     "vite": "^7.0.0"
   }
 }

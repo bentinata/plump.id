@@ -5,3 +5,4 @@ dist/
 !.env.example
 /infra/.pulumi/
 /infra/Pulumi.*.yaml
+asset/
