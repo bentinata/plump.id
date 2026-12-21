@@ -31,7 +31,7 @@ function ProductGrid({ category }) {
       <a className="wordmark" href="/" aria-label="Plump home"><img className="brand-logo" src={logo} alt="Plump ID" /></a>
       <nav className="top-nav" aria-label="Social links">
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
-        <a className="icon-link" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><SocialIcon kind="instagram" /></a>
+        <a className="icon-link" href="https://www.instagram.com/plumpindonesia/" target="_blank" rel="noreferrer" aria-label="Instagram"><SocialIcon kind="instagram" /></a>
         <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
       </nav>
     </header>
@@ -64,7 +64,7 @@ function HomePage() {
       <nav className="top-nav" aria-label="Main navigation">
         <a className="nav-contact" href="#contact">Contact</a>
         <a className="icon-link" href="https://shopee.com" target="_blank" rel="noreferrer" aria-label="Shopee"><SocialIcon kind="shopee" /></a>
-        <a className="icon-link" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><SocialIcon kind="instagram" /></a>
+        <a className="icon-link" href="https://www.instagram.com/plumpindonesia/" target="_blank" rel="noreferrer" aria-label="Instagram"><SocialIcon kind="instagram" /></a>
         <a className="icon-link" href="https://tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok"><SocialIcon kind="tiktok" /></a>
       </nav>
     </header>
