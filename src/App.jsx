@@ -8,7 +8,7 @@ const categories = [
   { slug: "hijab-friendly", name: "Hijab Friendly", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "b-hijab-kurti-instagram.webp" },
   { slug: "backless-series", name: "Backless Series", description: "For the girl who loves a little unexpected detail. Feminine, flattering, and effortlessly bold.", image: "b-backless-kurti-pinterest.webp" },
   { slug: "sleeveless", name: "Sleeveless", description: "Simple, chic, and easy to style. A fresh take on everyday femininity.", image: "b-sleeveless-kurti-shopdibz.webp" },
-  { slug: "short-sleeve-spaghetti", name: "All Kurti", description: "For warmer days and effortless looks. Lightweight, feminine, and made for easy layering.", image: "b-all-kurti-mirraw-miravan.webp" },
+  { slug: "all-collection", name: "All Collection", description: "For warmer days and effortless looks. Lightweight, feminine, and made for easy layering.", image: "b-all-kurti-mirraw-miravan.webp" },
 ];
 const slides = [
   { image: "hero-a-little-curve-unsplash-photo-1483985988355-763728e1935b.webp", title: "A little curve, a little charm.", tagline: "Made to flatter.", note: "Feminine silhouettes with corset-back details, blending South Asian influences and batik-inspired prints into effortless everyday wear." },

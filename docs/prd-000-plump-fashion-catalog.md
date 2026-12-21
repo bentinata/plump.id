@@ -16,7 +16,7 @@ Create a simple, responsive brand site that showcases Plump's collections. The w
 - Show a three-image carousel with replaceable images and brand-specific
   headlines, taglines, and supporting descriptions.
 - Show image-led links for Hijab Friendly, Backless Series, Sleeveless,
-  and All Kurti.
+  and All Collection.
 - Open each category in a new tab, with a simple grid of product images,
   titles, and product codes. Do not show prices, carts, or purchase controls.
 - Keep Shopee and TikTok links visible in the top navigation on category pages.
