@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import logoSvg from "../plump-logo.svg?raw";
-import { assetUrl } from "./asset";
-
 const logo = `data:image/svg+xml,${encodeURIComponent(logoSvg)}`;
+const blankImage = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%23ffffff'/%3E%3C/svg%3E";
 
 const categories = [
   { slug: "hijab-friendly", name: "Hijab Friendly", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "b-hijab-kurti-instagram.webp" },
@@ -41,9 +40,8 @@ function ProductGrid({ category }) {
       <h1>{category.name}</h1>
       <p className="collection-intro">{category.description}</p>
       <div className="product-grid">{[1, 2, 3, 4, 5, 6].map((number) => {
-        const image = categories[(number + categories.indexOf(category)) % categories.length].image;
         return <article className="product-card" key={number}>
-          <img src={assetUrl(image)} alt={`${category.name} style ${number}`} />
+          <img src={blankImage} alt={`${category.name} style ${number}`} />
           <div className="product-caption"><h2>{category.name} Look {String(number).padStart(2, "0")}</h2><span>PL-{category.slug.slice(0, 2).toUpperCase()}0{number}</span></div>
         </article>;
       })}</div>
@@ -70,7 +68,7 @@ function HomePage() {
     </header>
     <main>
       <section className="hero" aria-label="Featured collection">
-        {slides.map((item, index) => <div className={`hero-slide ${index === slide ? "is-active" : ""}`} key={item.title} style={{ backgroundImage: `url(${assetUrl(item.image)})` }} aria-hidden={index !== slide} />)}
+        {slides.map((item, index) => <div className={`hero-slide ${index === slide ? "is-active" : ""}`} key={item.title} style={{ backgroundImage: `url("${blankImage}")` }} aria-hidden={index !== slide} />)}
         <div className="hero-shade" />
         <div className="hero-copy" key={slide}><h1 className={slide === 0 ? "hero-title-smaller" : ""}>{slides[slide].title}</h1><p className="hero-tagline">{slides[slide].tagline}</p><p className="hero-description">{slides[slide].note}</p><a className="light-button" href="#collections">Explore collections <span>↘</span></a></div>
         <div className="slide-controls" aria-label="Carousel controls">{slides.map((item, index) => <button key={item.title} className={index === slide ? "active" : ""} onClick={() => setSlide(index)} aria-label={`Show slide ${index + 1}`} />)}</div>
@@ -79,7 +77,7 @@ function HomePage() {
       <section className="collections-section" id="collections">
         <div className="section-heading"><div><p className="eyebrow">FIND YOUR KURTI</p><h2>Our collections</h2></div><p>A fresh take on South Asian dressing.<br />Reimagined with Indonesian flair.</p></div>
         <div className="category-grid">{categories.map((category, index) => <a className={`category-card category-${index + 1}`} href={`/?collection=${category.slug}`} target="_blank" rel="noreferrer" key={category.slug}>
-          <img src={assetUrl(category.image)} alt="" /><span className="category-number">0{index + 1}</span><span className="category-title">{category.name}<b>↗</b></span>
+          <img src={blankImage} alt="" /><span className="category-number">0{index + 1}</span><span className="category-title">{category.name}<b>↗</b></span>
         </a>)}</div>
       </section>
       <section className="contact-section" id="contact"><h2>Namaste</h2><p className="eyebrow">WE'RE JUST A MESSAGE AWAY</p><p>Questions about a piece? We'd love to hear from you.</p><div className="contact-links"><a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp us <span>↗</span></a><a href="mailto:hi@plump.id">hi@plump.id <span>↗</span></a></div></section>
