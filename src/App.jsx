@@ -5,7 +5,7 @@ import { assetUrl } from "./asset";
 const logo = `data:image/svg+xml,${encodeURIComponent(logoSvg)}`;
 
 const categories = [
-  { slug: "hijab-series", name: "Hijab Series", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "b-hijab-kurti-instagram.webp" },
+  { slug: "hijab-friendly", name: "Hijab Friendly", description: "For the hijabi girl who loves a feminine silhouette. Modest, effortless, and always a little extra.", image: "b-hijab-kurti-instagram.webp" },
   { slug: "backless-series", name: "Backless Series", description: "For the girl who loves a little unexpected detail. Feminine, flattering, and effortlessly bold.", image: "b-backless-kurti-pinterest.webp" },
   { slug: "short-kurti", name: "Short Kurti", description: "A playful take on everyday dressing. Easy, feminine, and made for effortless styling.", image: "b-short-kurti-veerosa.webp" },
   { slug: "long-kurti", name: "Long Kurti", description: "A little more flow, a little more elegance. Timeless silhouettes with an effortlessly feminine feel.", image: "b-long-kurti-kalki.webp" },

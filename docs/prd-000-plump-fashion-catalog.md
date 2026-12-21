@@ -15,7 +15,7 @@ Create a simple, responsive brand site that showcases Plump's collections. The w
 - Use Contact, Shopee, Instagram, and TikTok links in the top navigation, with Instagram before TikTok. The hero CTA scrolls to the collections section; Contact scrolls to the bottom contact area. Keep header/footer text and icons purple on phone-sized screens.
 - Show a three-image carousel with replaceable images and brand-specific
   headlines, taglines, and supporting descriptions.
-- Show image-led links for Hijab Series, Backless Series, Short Kurti,
+- Show image-led links for Hijab Friendly, Backless Series, Short Kurti,
   Long Kurti, Sleeveless, and All Kurti.
 - Open each category in a new tab, with a simple grid of product images,
   titles, and product codes. Do not show prices, carts, or purchase controls.
